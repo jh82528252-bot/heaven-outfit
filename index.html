@@ -7,169 +7,235 @@
   <title>천국의 옷장</title>
 
   <style>
-    body {
-      margin: 0;
-      padding: 30px 15px;
-      font-family: sans-serif;
-      text-align: center;
-      background: #f7f3ff;
-      color: #39334b;
+    * {
+      box-sizing: border-box;
     }
 
-    h1 {
-      font-size: 36px;
-      color: #7964c9;
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      background: linear-gradient(145deg, #f7f0ff, #fff7f4, #edf5ff);
+      color: #51436c;
     }
 
     .container {
-      max-width: 600px;
-      margin: 30px auto;
-      padding: 25px;
-      background: white;
-      border-radius: 20px;
-      box-shadow: 0 5px 20px #00000010;
+      width: min(100% - 36px, 520px);
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 0;
     }
 
-    button {
-      padding: 12px 25px;
-      margin: 8px;
-      border: none;
-      border-radius: 12px;
-      background: #8d7be8;
-      color: white;
-      font-size: 16px;
-      cursor: pointer;
+    .welcome-card {
+      width: 100%;
+      padding: 42px 30px;
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 28px;
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 18px 55px rgba(104, 82, 145, 0.12);
+      text-align: center;
     }
 
-    button:hover {
-      background: #705cc9;
+    .symbol {
+      font-size: 52px;
+      margin-bottom: 12px;
     }
 
-    #character {
-      font-size: 130px;
-      margin: 20px;
-      min-height: 160px;
+    h1 {
+      margin: 0;
+      color: #8065ae;
+      font-size: clamp(34px, 8vw, 44px);
+      letter-spacing: -2px;
+    }
+
+    .subtitle {
+      margin: 14px 0 30px;
+      color: #8d829e;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .illustration {
+      margin: 0 auto 28px;
+      padding: 24px 12px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f2eaff, #fff0f3);
+      font-size: 48px;
+      letter-spacing: 8px;
+    }
+
+    .form-area {
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 700;
     }
 
     input {
-      width: 85%;
-      padding: 14px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 16px;
+      width: 100%;
+      padding: 16px;
+      border: 1px solid #e5dced;
+      border-radius: 13px;
+      outline: none;
+      font-size: 15px;
+      background: #fff;
     }
 
-    #result {
-      margin-top: 25px;
-      font-size: 18px;
+    input:focus {
+      border-color: #a58bc9;
+      box-shadow: 0 0 0 3px rgba(165,139,201,0.14);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .guest-button {
+      margin-top: 14px;
+      background: #8065ae;
+      color: white;
+      box-shadow: 0 7px 18px rgba(128,101,174,0.2);
+    }
+
+    .login-button {
+      margin-top: 10px;
+      background: white;
+      color: #8065ae;
+      border: 1px solid #d9cbe9;
+    }
+
+    .notice {
+      margin-top: 20px;
+      color: #a39aaf;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    #welcomeMessage {
+      display: none;
+      margin-top: 22px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #f4effa;
       line-height: 1.8;
+    }
+
+    @media (max-width: 480px) {
+      .welcome-card {
+        padding: 34px 22px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <main class="container">
+    <section class="welcome-card">
 
-  <h1>✨ 천국의 옷장 ✨</h1>
-  <p>나만의 특별한 천국 코디를 만들어 보세요.</p>
+      <div class="symbol">☁️</div>
 
-  <div class="container">
+      <h1>천국의 옷장</h1>
 
-    <h2>1. 캐릭터 선택</h2>
+      <p class="subtitle">
+        서로를 생각하며 옷을 만들고,<br>
+        마음을 담아 선물해 보세요.
+      </p>
 
-    <button onclick="selectGender('male')">
-      남성
-    </button>
+      <div class="illustration">
+        👗 ✨ 👕
+      </div>
 
-    <button onclick="selectGender('female')">
-      여성
-    </button>
+      <div class="form-area" id="startArea">
+        <label for="nickname">어떤 이름으로 불러드릴까요?</label>
 
-    <div id="character">
-      👤
-    </div>
+        <input
+          type="text"
+          id="nickname"
+          placeholder="닉네임을 입력해 주세요."
+          maxlength="12"
+        >
 
-    <h2>2. 나를 표현하는 단어</h2>
+        <button class="guest-button" onclick="startGuest()">
+          비회원으로 시작하기
+        </button>
 
-    <p>자신의 특징이나 성격을 단어로 입력해 주세요.</p>
+        <button class="login-button" onclick="showLoginNotice()">
+          회원가입 / 로그인
+        </button>
+      </div>
 
-    <input
-      type="text"
-      id="keywords"
-      placeholder="예: 사랑, 평화, 자유, 따뜻함"
-    >
+      <div id="welcomeMessage"></div>
 
-    <br><br>
+      <p class="notice">
+        비회원은 현재 사용 중인 브라우저에 닉네임이 저장됩니다.<br>
+        회원가입 기능은 다음 개발 단계에서 연결됩니다.
+      </p>
 
-    <button onclick="makeOutfit()">
-      ✨ 나만의 코디 만들기
-    </button>
-
-    <div id="result"></div>
-
-  </div>
+    </section>
+  </main>
 
   <script>
-    // 선택한 성별 저장
-    let gender = "";
+    function startGuest() {
+      const nicknameInput = document.getElementById("nickname");
+      const nickname = nicknameInput.value.trim();
 
-    // 캐릭터 선택 기능
-    function selectGender(value) {
-      gender = value;
-
-      if (gender === "male") {
-        document.getElementById("character").innerHTML = "👨🏻";
-      } else {
-        document.getElementById("character").innerHTML = "👩🏻";
+      if (!nickname) {
+        alert("닉네임을 입력해 주세요.");
+        nicknameInput.focus();
+        return;
       }
 
-      document.getElementById("result").innerHTML = "";
+      localStorage.setItem("closetNickname", nickname);
+
+      document.getElementById("startArea").style.display = "none";
+
+      const message = document.getElementById("welcomeMessage");
+      message.style.display = "block";
+
+      message.innerHTML =
+        "<strong>" + escapeHTML(nickname) +
+        "님, 환영합니다! 💜</strong><br>" +
+        "천국의 옷장에 오신 것을 환영해요.<br>" +
+        "다음 단계에서 옷 꾸미기를 시작할 수 있어요.";
     }
 
-    // 입력한 단어를 바탕으로 코디 생성
-    function makeOutfit() {
+    function showLoginNotice() {
+      alert(
+        "회원가입과 로그인 기능은 다음 개발 단계에서 연결할 예정입니다."
+      );
+    }
 
-      if (gender === "") {
-        alert("먼저 캐릭터를 선택해 주세요!");
-        return;
-      }
-
-      const words = document.getElementById("keywords").value.trim();
-
-      if (words === "") {
-        alert("자신을 표현하는 단어를 입력해 주세요!");
-        return;
-      }
-
-      let outfit = "";
-      let color = "";
-
-      if (words.includes("사랑") || words.includes("따뜻함")) {
-        outfit = "따뜻하고 사랑스러운 천국 코디";
-        color = "크림색과 연한 분홍색";
-      }
-
-      else if (words.includes("자유") || words.includes("바다")) {
-        outfit = "자유롭고 시원한 천국 코디";
-        color = "하늘색과 흰색";
-      }
-
-      else if (words.includes("평화") || words.includes("자연")) {
-        outfit = "평화롭고 편안한 천국 코디";
-        color = "연두색과 아이보리색";
-      }
-
-      else {
-        outfit = "신비롭고 우아한 천국 코디";
-        color = "라벤더색과 흰색";
-      }
-
-      document.getElementById("result").innerHTML =
-        "<h2>🎀 나만의 코디 완성!</h2>" +
-        "<p>입력한 단어: " + words + "</p>" +
-        "<p>추천 스타일: " + outfit + "</p>" +
-        "<p>추천 색상: " + color + "</p>";
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, function(char) {
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        };
+        return entities[char];
+      });
     }
   </script>
-
 </body>
 </html>
