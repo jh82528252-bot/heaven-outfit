@@ -398,4 +398,129 @@
         accent: "#c7d2fe",
         aura: "#c7d2fe",
         stageBg: "radial-gradient(circle at 50% 45%, #f4f6ff 0%, #dfe5ff 65%, #cfd8ff 100%)",
-        desc: "깊은 새
+        desc: "깊은 새벽 하늘빛 실크 원단에 은하수처럼 잔잔한 별빛 포인트가 어우러진 절제된 착장입니다."
+      },
+      {
+        name: "퓨어 클라우드 테일러드",
+        keywords: ["미니멀", "단정", "깔끔", "순수", "흰색", "화이트", "이성", "논리", "성실", "고요"],
+        outfit1: "#ffffff",
+        outfit2: "#e6ecf5",
+        wing1: "#ffffff",
+        wing2: "#dbeafe",
+        halo: "#facc15",
+        accent: "#94a3b8",
+        aura: "#e2e8f0",
+        stageBg: "radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 70%, #e2e8f0 100%)",
+        desc: "불필요한 장식을 덜어내고 구름처럼 정갈한 실루엣과 은빛 디테일로 품격을 살린 천국 정장 스타일입니다."
+      },
+      {
+        name: "골든 선라이즈 드레이프",
+        keywords: ["따뜻", "햇살", "다정", "활발", "열정", "웃음", "밝은", "긍정", "사랑", "봄"],
+        outfit1: "#fff7ed",
+        outfit2: "#fed7aa",
+        wing1: "#fffbeb",
+        wing2: "#fde68a",
+        halo: "#f59e0b",
+        accent: "#fb923c",
+        aura: "#fed7aa",
+        stageBg: "radial-gradient(circle at 50% 45%, #fffdf9 0%, #ffedd5 68%, #fde68a 100%)",
+        desc: "아침 햇살이 스며든 듯 포근한 아이보리·샴페인 골드 톤이 부드럽게 감싸는 온화한 로브 착장입니다."
+      },
+      {
+        name: "에테르 아쿠아 브리즈",
+        keywords: ["자유", "바다", "바람", "하늘", "여행", "몽환", "시원", "물", "청량", "구름"],
+        outfit1: "#ecfeff",
+        outfit2: "#bae6fd",
+        wing1: "#f0f9ff",
+        wing2: "#7dd3fc",
+        halo: "#38bdf8",
+        accent: "#0284c7",
+        aura: "#bae6fd",
+        stageBg: "radial-gradient(circle at 50% 45%, #f8fdff 0%, #e0f2fe 68%, #bae6fd 100%)",
+        desc: "천국의 맑은 바람과 투명한 물결을 닮아 가볍고 유려하게 흐르는 청량한 실루엣입니다."
+      },
+      {
+        name: "로즈 쿼츠 세라핌 룩",
+        keywords: ["예술", "감성", "꽃", "낭만", "부드러움", "시", "그림", "핑크", "우아", "섬세"],
+        outfit1: "#fff1f2",
+        outfit2: "#fecdd3",
+        wing1: "#fff5f7",
+        wing2: "#fbcfe8",
+        halo: "#f472b6",
+        accent: "#fb7185",
+        aura: "#fbcfe8",
+        stageBg: "radial-gradient(circle at 50% 45%, #fff9fa 0%, #ffe4e6 68%, #fce7f3 100%)",
+        desc: "은은한 장밋빛 광택과 섬세한 레이어링이 조화를 이루어 우아한 분위기를 완성하는 착장입니다."
+      }
+    ];
+
+    function generateOutfit() {
+      if (!selectedGender) {
+        alert("먼저 캐릭터 성별을 선택해 주세요!");
+        return;
+      }
+
+      const raw = document.getElementById("keywords-input").value.trim();
+      if (!raw) {
+        alert("어울리는 단어를 한 가지 이상 입력해 주세요!");
+        return;
+      }
+
+      const words = raw.split(/[\s,/#]+/).filter(Boolean);
+
+      // 입력 단어와 가장 잘 어울리는 테마 점수 계산 (없으면 단어 해시로 조화롭게 매칭)
+      let bestTheme = null;
+      let bestScore = -1;
+
+      themes.forEach((theme) => {
+        let score = 0;
+        words.forEach((w) => {
+          theme.keywords.forEach((k) => {
+            if (w.includes(k) || k.includes(w)) score += 3;
+          });
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          bestTheme = theme;
+        }
+      });
+
+      if (bestScore <= 0) {
+        const hash = words.join("").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+        bestTheme = themes[hash % themes.length];
+      }
+
+      // 캐릭터 의상·날개·헤일로·배경에 반영
+      document.getElementById("outfit-stop-1").setAttribute("stop-color", bestTheme.outfit1);
+      document.getElementById("outfit-stop-2").setAttribute("stop-color", bestTheme.outfit2);
+      document.getElementById("wing-stop-1").setAttribute("stop-color", bestTheme.wing1);
+      document.getElementById("wing-stop-2").setAttribute("stop-color", bestTheme.wing2);
+      document.getElementById("halo-ring").setAttribute("stroke", bestTheme.halo);
+      document.getElementById("outfit-accent").setAttribute("stroke", bestTheme.accent);
+      document.getElementById("chest-emblem").setAttribute("fill", bestTheme.halo);
+      document.getElementById("aura-stop-2").setAttribute("stop-color", bestTheme.aura);
+      document.getElementById("stage").style.background = bestTheme.stageBg;
+
+      // 날개와 헤일로 활성화
+      document.getElementById("wing-layer").setAttribute("opacity", "0.95");
+      document.getElementById("halo-layer").setAttribute("opacity", "1");
+
+      // 캐릭터 살짝 점프 효과
+      const wrap = document.getElementById("character-wrap");
+      wrap.classList.remove("show");
+      void wrap.offsetWidth;
+      wrap.classList.add("show");
+
+      // 결과 카드 출력
+      const genderText = selectedGender === "male" ? "남성" : "여성";
+      document.getElementById("result-title").innerText = `✨ ${bestTheme.name} (${genderText} ver.)`;
+      document.getElementById("result-detail").innerText =
+        `입력하신 [${words.join(", ")}] 키워드의 결을 조합해 제작했습니다. ${bestTheme.desc}`;
+
+      const tagsEl = document.getElementById("result-tags");
+      tagsEl.innerHTML = words.map((w) => `<span class="tag-item">#${w}</span>`).join("");
+      document.getElementById("result-card").classList.add("show");
+    }
+  </script>
+</body>
+</html>
