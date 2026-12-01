@@ -1,526 +1,175 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HEAVEN ATELIER — 맞춤형 천국 착장 제작소</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>천국의 옷장</title>
+
   <style>
-    * {
-      box-sizing: border-box;
-    }
     body {
       margin: 0;
-      min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #1e2433;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 226, 184, 0.8), transparent 45%),
-        radial-gradient(circle at 82% 18%, rgba(210, 198, 255, 0.75), transparent 50%),
-        linear-gradient(180deg, #eaf4ff 0%, #fbf7ff 55%, #fff9f2 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 28px 16px;
-    }
-    .container {
-      width: 100%;
-      max-width: 520px;
-      background: rgba(255, 255, 255, 0.82);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 30px;
-      padding: 28px 24px 32px;
-      box-shadow: 0 24px 64px rgba(92, 108, 165, 0.16);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #6558e8;
-      background: rgba(101, 88, 232, 0.1);
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 25px;
-      letter-spacing: -0.02em;
-    }
-    .desc {
-      margin: 0 0 22px;
-      font-size: 14px;
-      color: #5a6275;
-      line-height: 1.5;
-    }
-    .step-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: #778096;
-      margin-bottom: 8px;
-      letter-spacing: 0.03em;
-    }
-    .gender-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .gender-btn {
-      padding: 13px 16px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(120, 132, 155, 0.25);
-      background: rgba(255, 255, 255, 0.9);
-      font-size: 15px;
-      font-weight: 700;
-      color: #272d3d;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .gender-btn:hover {
-      transform: translateY(-2px);
-      border-color: #7c6ef2;
-    }
-    .gender-btn.active {
-      background: linear-gradient(135deg, #6558e8, #9485ff);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 10px 22px rgba(101, 88, 232, 0.28);
-    }
-
-    /* 캐릭터 스테이지 */
-    .stage {
-      position: relative;
-      height: 310px;
-      border-radius: 24px;
-      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1edff 70%, #e7efff 100%);
-      border: 1px solid rgba(148, 133, 255, 0.24);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 20px;
-      transition: background 0.5s ease;
-    }
-    .stage-placeholder {
+      padding: 30px 15px;
+      font-family: sans-serif;
       text-align: center;
-      color: #848ca3;
-      font-size: 14px;
-      padding: 0 20px;
-      line-height: 1.5;
-    }
-    .character-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      animation: popUp 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
-    }
-    .character-wrap.show {
-      display: flex;
-    }
-    @keyframes popUp {
-      0% {
-        opacity: 0;
-        transform: translateY(45px) scale(0.72);
-      }
-      70% {
-        opacity: 1;
-        transform: translateY(-6px) scale(1.03);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      background: #f7f3ff;
+      color: #39334b;
     }
 
-    /* 키워드 입력 섹션 */
-    .keyword-box {
-      display: none;
-      margin-bottom: 18px;
-      animation: fadeIn 0.35s ease forwards;
-    }
-    .keyword-box.show {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .input-row {
-      display: flex;
-      gap: 8px;
-    }
-    input[type="text"] {
-      flex: 1;
-      padding: 13px 15px;
-      border-radius: 15px;
-      border: 1.5px solid rgba(120, 132, 155, 0.3);
-      background: #fff;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    input[type="text"]:focus {
-      border-color: #6558e8;
-    }
-    .craft-btn {
-      padding: 13px 18px;
-      border: none;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #6558e8, #8e7dff);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 8px 18px rgba(101, 88, 232, 0.25);
-      transition: transform 0.15s ease;
-    }
-    .craft-btn:hover {
-      transform: translateY(-1px);
-    }
-    .hint-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 9px;
-    }
-    .hint-chip {
-      font-size: 11px;
-      color: #5c647a;
-      background: rgba(101, 88, 232, 0.08);
-      border: none;
-      border-radius: 999px;
-      padding: 5px 10px;
-      cursor: pointer;
-    }
-    .hint-chip:hover {
-      background: rgba(101, 88, 232, 0.16);
+    h1 {
+      font-size: 36px;
+      color: #7964c9;
     }
 
-    /* 결과 설명 카드 */
-    .result-card {
-      display: none;
-      padding: 18px 20px;
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 25px;
+      background: white;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(148, 133, 255, 0.26);
+      box-shadow: 0 5px 20px #00000010;
     }
-    .result-card.show {
-      display: block;
-    }
-    .result-title {
+
+    button {
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      border-radius: 12px;
+      background: #8d7be8;
+      color: white;
       font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      color: #212738;
+      cursor: pointer;
     }
-    .result-detail {
-      font-size: 13px;
-      color: #555d72;
-      line-height: 1.55;
+
+    button:hover {
+      background: #705cc9;
     }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
+
+    #character {
+      font-size: 130px;
+      margin: 20px;
+      min-height: 160px;
     }
-    .tag-item {
-      font-size: 11px;
-      font-weight: 700;
-      color: #6558e8;
-      background: rgba(101, 88, 232, 0.1);
-      padding: 4px 10px;
-      border-radius: 999px;
+
+    input {
+      width: 85%;
+      padding: 14px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    #result {
+      margin-top: 25px;
+      font-size: 18px;
+      line-height: 1.8;
     }
   </style>
 </head>
+
 <body>
+
+  <h1>✨ 천국의 옷장 ✨</h1>
+  <p>나만의 특별한 천국 코디를 만들어 보세요.</p>
+
   <div class="container">
-    <div class="badge">HEAVEN ATELIER</div>
-    <h1>천국 착장 제작소</h1>
-    <p class="desc">성별을 선택해 캐릭터를 소환하고, 나를 표현하는 단어들로 천국의 옷을 완성하세요.</p>
 
-    <div class="step-label">STEP 1. 캐릭터 성별 선택</div>
-    <div class="gender-group">
-      <button class="gender-btn" id="btn-male" onclick="selectGender('male')">남성 캐릭터</button>
-      <button class="gender-btn" id="btn-female" onclick="selectGender('female')">여성 캐릭터</button>
+    <h2>1. 캐릭터 선택</h2>
+
+    <button onclick="selectGender('male')">
+      남성
+    </button>
+
+    <button onclick="selectGender('female')">
+      여성
+    </button>
+
+    <div id="character">
+      👤
     </div>
 
-    <div class="stage" id="stage">
-      <div class="stage-placeholder" id="placeholder">
-        위에서 성별을 선택하면<br />천국 입성 캐릭터가 등장합니다 ✨
-      </div>
+    <h2>2. 나를 표현하는 단어</h2>
 
-      <div class="character-wrap" id="character-wrap">
-        <!-- SVG 캐릭터 일러스트 -->
-        <svg id="avatar-svg" width="230" height="270" viewBox="0 0 230 270" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="auraGrad" cx="50%" cy="45%" r="50%">
-              <stop id="aura-stop-1" offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-              <stop id="aura-stop-2" offset="100%" stop-color="#d8d0ff" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="wingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop id="wing-stop-1" offset="0%" stop-color="#ffffff" />
-              <stop id="wing-stop-2" offset="100%" stop-color="#dfe8ff" />
-            </linearGradient>
-            <linearGradient id="outfitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop id="outfit-stop-1" offset="0%" stop-color="#f5f7ff" />
-              <stop id="outfit-stop-2" offset="100%" stop-color="#dce3f7" />
-            </linearGradient>
-          </defs>
+    <p>자신의 특징이나 성격을 단어로 입력해 주세요.</p>
 
-          <!-- 배경 아우라 -->
-          <circle cx="115" cy="135" r="105" fill="url(#auraGrad)" />
+    <input
+      type="text"
+      id="keywords"
+      placeholder="예: 사랑, 평화, 자유, 따뜻함"
+    >
 
-          <!-- 날개 레이어 (초기 숨김, 착장 생성 시 등장) -->
-          <g id="wing-layer" opacity="0">
-            <path d="M92 128 C45 92, 18 118, 32 162 C44 192, 74 185, 95 162 Z" fill="url(#wingGrad)" stroke="#c7d2fe" stroke-width="1.5" />
-            <path d="M138 128 C185 92, 212 118, 198 162 C186 192, 156 185, 135 162 Z" fill="url(#wingGrad)" stroke="#c7d2fe" stroke-width="1.5" />
-          </g>
+    <br><br>
 
-          <!-- 헤일로 (머리 위 링) -->
-          <g id="halo-layer" opacity="0.35">
-            <ellipse id="halo-ring" cx="115" cy="34" rx="28" ry="7" fill="none" stroke="#f5c451" stroke-width="3.5" />
-          </g>
+    <button onclick="makeOutfit()">
+      ✨ 나만의 코디 만들기
+    </button>
 
-          <!-- 여성 긴 머리 뒷레이어 -->
-          <g id="hair-female-back" display="none">
-            <path d="M76 82 C68 128, 72 178, 86 196 L144 196 C158 178, 162 128, 154 82 Z" fill="#2f3342" />
-          </g>
+    <div id="result"></div>
 
-          <!-- 목 & 얼굴 -->
-          <rect x="106" y="108" width="18" height="22" rx="8" fill="#ffe3cf" />
-          <circle cx="115" cy="84" r="30" fill="#ffe8d6" />
-
-          <!-- 눈 & 미소 -->
-          <circle cx="104" cy="84" r="3" fill="#2d3242" />
-          <circle cx="126" cy="84" r="3" fill="#2d3242" />
-          <path d="M109 95 Q115 100 121 95" fill="none" stroke="#c97b7b" stroke-width="2.2" stroke-linecap="round" />
-
-          <!-- 남성 헤어 -->
-          <g id="hair-male" display="none">
-            <path d="M84 82 C83 52, 147 52, 146 82 C138 69, 125 67, 115 73 C103 66, 92 70, 84 82 Z" fill="#272b38" />
-          </g>
-
-          <!-- 여성 앞머리 -->
-          <g id="hair-female-front" display="none">
-            <path d="M84 84 C83 50, 147 50, 146 84 C139 68, 126 65, 115 71 C104 65, 91 68, 84 84 Z" fill="#2f3342" />
-          </g>
-
-          <!-- 다리 -->
-          <rect x="97" y="198" width="13" height="48" rx="6" fill="#ffe3cf" />
-          <rect x="120" y="198" width="13" height="48" rx="6" fill="#ffe3cf" />
-
-          <!-- 기본 의상 / 커스텀 의상 -->
-          <g id="outfit-layer">
-            <!-- 남성형 실루엣 -->
-            <path id="body-male" display="none" d="M82 130 Q115 122 148 130 L156 206 L74 206 Z" fill="url(#outfitGrad)" stroke="#cbd5e1" stroke-width="1.5" />
-            <!-- 여성형 실루엣 -->
-            <path id="body-female" display="none" d="M88 130 Q115 122 142 130 L162 212 L68 212 Z" fill="url(#outfitGrad)" stroke="#cbd5e1" stroke-width="1.5" />
-
-            <!-- 의상 포인트 라인 / 장식 -->
-            <path id="outfit-accent" d="M115 130 L115 206" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" opacity="0.5" />
-            <circle id="chest-emblem" cx="115" cy="152" r="5" fill="#cbd5e1" opacity="0.7" />
-          </g>
-        </svg>
-      </div>
-    </div>
-
-    <div class="keyword-box" id="keyword-box">
-      <div class="step-label">STEP 2. 어울리는 특징·단어 입력</div>
-      <div class="input-row">
-        <input type="text" id="keywords-input" placeholder="예: 차분한, 밤하늘, 음악, 미니멀, 자유로운" />
-        <button class="craft-btn" onclick="generateOutfit()">옷 입히기 ✨</button>
-      </div>
-      <div class="hint-chips">
-        <button class="hint-chip" onclick="addSample('차분한, 새벽, 미니멀, 단정함')">+ 차분·미니멀</button>
-        <button class="hint-chip" onclick="addSample('자유로운, 바다, 바람, 몽환')">+ 자유·몽환</button>
-        <button class="hint-chip" onclick="addSample('따뜻한, 햇살, 꽃, 다정함')">+ 따뜻·햇살</button>
-        <button class="hint-chip" onclick="addSample('시크한, 별빛, 음악, 카리스마')">+ 시크·별빛</button>
-      </div>
-    </div>
-
-    <div class="result-card" id="result-card">
-      <div class="result-title" id="result-title"></div>
-      <div class="result-detail" id="result-detail"></div>
-      <div class="tags" id="result-tags"></div>
-    </div>
   </div>
 
   <script>
-    let selectedGender = null;
+    // 선택한 성별 저장
+    let gender = "";
 
-    function selectGender(gender) {
-      selectedGender = gender;
+    // 캐릭터 선택 기능
+    function selectGender(value) {
+      gender = value;
 
-      document.getElementById("btn-male").classList.toggle("active", gender === "male");
-      document.getElementById("btn-female").classList.toggle("active", gender === "female");
-
-      document.getElementById("placeholder").style.display = "none";
-
-      // 애니메이션 재실행을 위해 클래스 리셋
-      const wrap = document.getElementById("character-wrap");
-      wrap.classList.remove("show");
-      void wrap.offsetWidth;
-      wrap.classList.add("show");
-
-      // 성별별 파츠 전환
-      const isMale = gender === "male";
-      document.getElementById("hair-male").setAttribute("display", isMale ? "inline" : "none");
-      document.getElementById("body-male").setAttribute("display", isMale ? "inline" : "none");
-
-      document.getElementById("hair-female-back").setAttribute("display", isMale ? "none" : "inline");
-      document.getElementById("hair-female-front").setAttribute("display", isMale ? "none" : "inline");
-      document.getElementById("body-female").setAttribute("display", isMale ? "none" : "inline");
-
-      // 2단계 입력칸 표시
-      document.getElementById("keyword-box").classList.add("show");
-    }
-
-    function addSample(text) {
-      document.getElementById("keywords-input").value = text;
-      generateOutfit();
-    }
-
-    // 입력 단어들을 조합해 조화로운 천국 의상 테마 도출
-    const themes = [
-      {
-        name: "셀레스티얼 미드나잇 실크",
-        keywords: ["밤", "새벽", "별", "시크", "우주", "고독", "달", "음악", "차분", "깊은"],
-        outfit1: "#2b3252",
-        outfit2: "#4c588a",
-        wing1: "#e0e7ff",
-        wing2: "#a5b4fc",
-        halo: "#fde047",
-        accent: "#c7d2fe",
-        aura: "#c7d2fe",
-        stageBg: "radial-gradient(circle at 50% 45%, #f4f6ff 0%, #dfe5ff 65%, #cfd8ff 100%)",
-        desc: "깊은 새벽 하늘빛 실크 원단에 은하수처럼 잔잔한 별빛 포인트가 어우러진 절제된 착장입니다."
-      },
-      {
-        name: "퓨어 클라우드 테일러드",
-        keywords: ["미니멀", "단정", "깔끔", "순수", "흰색", "화이트", "이성", "논리", "성실", "고요"],
-        outfit1: "#ffffff",
-        outfit2: "#e6ecf5",
-        wing1: "#ffffff",
-        wing2: "#dbeafe",
-        halo: "#facc15",
-        accent: "#94a3b8",
-        aura: "#e2e8f0",
-        stageBg: "radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f5f9 70%, #e2e8f0 100%)",
-        desc: "불필요한 장식을 덜어내고 구름처럼 정갈한 실루엣과 은빛 디테일로 품격을 살린 천국 정장 스타일입니다."
-      },
-      {
-        name: "골든 선라이즈 드레이프",
-        keywords: ["따뜻", "햇살", "다정", "활발", "열정", "웃음", "밝은", "긍정", "사랑", "봄"],
-        outfit1: "#fff7ed",
-        outfit2: "#fed7aa",
-        wing1: "#fffbeb",
-        wing2: "#fde68a",
-        halo: "#f59e0b",
-        accent: "#fb923c",
-        aura: "#fed7aa",
-        stageBg: "radial-gradient(circle at 50% 45%, #fffdf9 0%, #ffedd5 68%, #fde68a 100%)",
-        desc: "아침 햇살이 스며든 듯 포근한 아이보리·샴페인 골드 톤이 부드럽게 감싸는 온화한 로브 착장입니다."
-      },
-      {
-        name: "에테르 아쿠아 브리즈",
-        keywords: ["자유", "바다", "바람", "하늘", "여행", "몽환", "시원", "물", "청량", "구름"],
-        outfit1: "#ecfeff",
-        outfit2: "#bae6fd",
-        wing1: "#f0f9ff",
-        wing2: "#7dd3fc",
-        halo: "#38bdf8",
-        accent: "#0284c7",
-        aura: "#bae6fd",
-        stageBg: "radial-gradient(circle at 50% 45%, #f8fdff 0%, #e0f2fe 68%, #bae6fd 100%)",
-        desc: "천국의 맑은 바람과 투명한 물결을 닮아 가볍고 유려하게 흐르는 청량한 실루엣입니다."
-      },
-      {
-        name: "로즈 쿼츠 세라핌 룩",
-        keywords: ["예술", "감성", "꽃", "낭만", "부드러움", "시", "그림", "핑크", "우아", "섬세"],
-        outfit1: "#fff1f2",
-        outfit2: "#fecdd3",
-        wing1: "#fff5f7",
-        wing2: "#fbcfe8",
-        halo: "#f472b6",
-        accent: "#fb7185",
-        aura: "#fbcfe8",
-        stageBg: "radial-gradient(circle at 50% 45%, #fff9fa 0%, #ffe4e6 68%, #fce7f3 100%)",
-        desc: "은은한 장밋빛 광택과 섬세한 레이어링이 조화를 이루어 우아한 분위기를 완성하는 착장입니다."
+      if (gender === "male") {
+        document.getElementById("character").innerHTML = "👨🏻";
+      } else {
+        document.getElementById("character").innerHTML = "👩🏻";
       }
-    ];
 
-    function generateOutfit() {
-      if (!selectedGender) {
-        alert("먼저 캐릭터 성별을 선택해 주세요!");
+      document.getElementById("result").innerHTML = "";
+    }
+
+    // 입력한 단어를 바탕으로 코디 생성
+    function makeOutfit() {
+
+      if (gender === "") {
+        alert("먼저 캐릭터를 선택해 주세요!");
         return;
       }
 
-      const raw = document.getElementById("keywords-input").value.trim();
-      if (!raw) {
-        alert("어울리는 단어를 한 가지 이상 입력해 주세요!");
+      const words = document.getElementById("keywords").value.trim();
+
+      if (words === "") {
+        alert("자신을 표현하는 단어를 입력해 주세요!");
         return;
       }
 
-      const words = raw.split(/[\s,/#]+/).filter(Boolean);
+      let outfit = "";
+      let color = "";
 
-      // 입력 단어와 가장 잘 어울리는 테마 점수 계산 (없으면 단어 해시로 조화롭게 매칭)
-      let bestTheme = null;
-      let bestScore = -1;
-
-      themes.forEach((theme) => {
-        let score = 0;
-        words.forEach((w) => {
-          theme.keywords.forEach((k) => {
-            if (w.includes(k) || k.includes(w)) score += 3;
-          });
-        });
-        if (score > bestScore) {
-          bestScore = score;
-          bestTheme = theme;
-        }
-      });
-
-      if (bestScore <= 0) {
-        const hash = words.join("").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-        bestTheme = themes[hash % themes.length];
+      if (words.includes("사랑") || words.includes("따뜻함")) {
+        outfit = "따뜻하고 사랑스러운 천국 코디";
+        color = "크림색과 연한 분홍색";
       }
 
-      // 캐릭터 의상·날개·헤일로·배경에 반영
-      document.getElementById("outfit-stop-1").setAttribute("stop-color", bestTheme.outfit1);
-      document.getElementById("outfit-stop-2").setAttribute("stop-color", bestTheme.outfit2);
-      document.getElementById("wing-stop-1").setAttribute("stop-color", bestTheme.wing1);
-      document.getElementById("wing-stop-2").setAttribute("stop-color", bestTheme.wing2);
-      document.getElementById("halo-ring").setAttribute("stroke", bestTheme.halo);
-      document.getElementById("outfit-accent").setAttribute("stroke", bestTheme.accent);
-      document.getElementById("chest-emblem").setAttribute("fill", bestTheme.halo);
-      document.getElementById("aura-stop-2").setAttribute("stop-color", bestTheme.aura);
-      document.getElementById("stage").style.background = bestTheme.stageBg;
+      else if (words.includes("자유") || words.includes("바다")) {
+        outfit = "자유롭고 시원한 천국 코디";
+        color = "하늘색과 흰색";
+      }
 
-      // 날개와 헤일로 활성화
-      document.getElementById("wing-layer").setAttribute("opacity", "0.95");
-      document.getElementById("halo-layer").setAttribute("opacity", "1");
+      else if (words.includes("평화") || words.includes("자연")) {
+        outfit = "평화롭고 편안한 천국 코디";
+        color = "연두색과 아이보리색";
+      }
 
-      // 캐릭터 살짝 점프 효과
-      const wrap = document.getElementById("character-wrap");
-      wrap.classList.remove("show");
-      void wrap.offsetWidth;
-      wrap.classList.add("show");
+      else {
+        outfit = "신비롭고 우아한 천국 코디";
+        color = "라벤더색과 흰색";
+      }
 
-      // 결과 카드 출력
-      const genderText = selectedGender === "male" ? "남성" : "여성";
-      document.getElementById("result-title").innerText = `✨ ${bestTheme.name} (${genderText} ver.)`;
-      document.getElementById("result-detail").innerText =
-        `입력하신 [${words.join(", ")}] 키워드의 결을 조합해 제작했습니다. ${bestTheme.desc}`;
-
-      const tagsEl = document.getElementById("result-tags");
-      tagsEl.innerHTML = words.map((w) => `<span class="tag-item">#${w}</span>`).join("");
-      document.getElementById("result-card").classList.add("show");
+      document.getElementById("result").innerHTML =
+        "<h2>🎀 나만의 코디 완성!</h2>" +
+        "<p>입력한 단어: " + words + "</p>" +
+        "<p>추천 스타일: " + outfit + "</p>" +
+        "<p>추천 색상: " + color + "</p>";
     }
   </script>
+
 </body>
 </html>
