@@ -1,240 +1,649 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>천국의 옷장</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>천국의 옷장 | A Heavenly Closet</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: "Pretendard", "Noto Sans KR", sans-serif;
-      background: linear-gradient(145deg, #f7f0ff, #fff7f4, #edf5ff);
-      color: #51436c;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .container {
-      width: min(100% - 36px, 520px);
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 0;
-    }
+:root {
+  --gold: #b99761;
+  --dark-gold: #856b42;
+  --lavender: #8875a9;
+  --ink: #51445d;
+}
 
-    .welcome-card {
-      width: 100%;
-      padding: 42px 30px;
-      border: 1px solid rgba(255,255,255,0.9);
-      border-radius: 28px;
-      background: rgba(255,255,255,0.82);
-      box-shadow: 0 18px 55px rgba(104, 82, 145, 0.12);
-      text-align: center;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.98), transparent 48%),
+    linear-gradient(150deg, #e9e4f7 0%, #faf1f0 48%, #f8efd9 100%);
+  overflow-x: hidden;
+}
 
-    .symbol {
-      font-size: 52px;
-      margin-bottom: 12px;
-    }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .24;
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 2px),
+    radial-gradient(circle, #d4b77c 1px, transparent 2px);
+  background-size: 73px 73px, 113px 113px;
+  background-position: 0 0, 40px 30px;
+}
 
-    h1 {
-      margin: 0;
-      color: #8065ae;
-      font-size: clamp(34px, 8vw, 44px);
-      letter-spacing: -2px;
-    }
+.ambient {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(65px);
+  opacity: .38;
+  pointer-events: none;
+  animation: glow 8s ease-in-out infinite alternate;
+}
 
-    .subtitle {
-      margin: 14px 0 30px;
-      color: #8d829e;
-      font-size: 15px;
-      line-height: 1.8;
-    }
+.glow-one {
+  width: 280px;
+  height: 280px;
+  background: #fff8df;
+  top: 5%;
+  left: -100px;
+}
 
-    .illustration {
-      margin: 0 auto 28px;
-      padding: 24px 12px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #f2eaff, #fff0f3);
-      font-size: 48px;
-      letter-spacing: 8px;
-    }
+.glow-two {
+  width: 350px;
+  height: 350px;
+  background: #d8cbf3;
+  bottom: 0;
+  right: -140px;
+  animation-delay: 2s;
+}
 
-    .form-area {
-      text-align: left;
-    }
+@keyframes glow {
+  from { transform: translateY(0); }
+  to { transform: translateY(30px); }
+}
 
-    label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 14px;
-      font-weight: 700;
-    }
+header {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(100% - 48px));
+  margin: auto;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(176, 147, 103, .2);
+}
 
-    input {
-      width: 100%;
-      padding: 16px;
-      border: 1px solid #e5dced;
-      border-radius: 13px;
-      outline: none;
-      font-size: 15px;
-      background: #fff;
-    }
+.logo {
+  font-family: "Cormorant Garamond", serif;
+  color: var(--dark-gold);
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
 
-    input:focus {
-      border-color: #a58bc9;
-      box-shadow: 0 0 0 3px rgba(165,139,201,0.14);
-    }
+.logo span {
+  display: block;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #a995b2;
+  text-align: center;
+}
 
-    button {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 13px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
+.header-note {
+  color: #95849c;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
 
-    button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.03);
-    }
+main {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 40px));
+  min-height: calc(100vh - 90px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  padding: 55px 0 75px;
+}
 
-    .guest-button {
-      margin-top: 14px;
-      background: #8065ae;
-      color: white;
-      box-shadow: 0 7px 18px rgba(128,101,174,0.2);
-    }
+.intro {
+  padding-left: 35px;
+  animation: appear 1s ease both;
+}
 
-    .login-button {
-      margin-top: 10px;
-      background: white;
-      color: #8065ae;
-      border: 1px solid #d9cbe9;
-    }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 600;
+}
 
-    .notice {
-      margin-top: 20px;
-      color: #a39aaf;
-      font-size: 12px;
-      line-height: 1.7;
-    }
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 27px;
+  height: 1px;
+  background: var(--gold);
+}
 
-    #welcomeMessage {
-      display: none;
-      margin-top: 22px;
-      padding: 20px;
-      border-radius: 16px;
-      background: #f4effa;
-      line-height: 1.8;
-    }
+h1 {
+  margin: 27px 0 10px;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: clamp(43px, 5.5vw, 70px);
+  font-weight: 500;
+  letter-spacing: -4px;
+  line-height: 1.25;
+  color: #68547d;
+}
 
-    @media (max-width: 480px) {
-      .welcome-card {
-        padding: 34px 22px;
-      }
-    }
-  </style>
+h1 span {
+  display: block;
+  color: #b39465;
+}
+
+.english-title {
+  font-family: "Cormorant Garamond", serif;
+  color: #a58b9d;
+  font-size: 22px;
+  letter-spacing: 5px;
+  margin-bottom: 28px;
+}
+
+.description {
+  color: #887c91;
+  font-size: 14px;
+  line-height: 2.1;
+  font-weight: 300;
+  margin-bottom: 34px;
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 30px 0;
+}
+
+.login-card {
+  width: min(100%, 400px);
+  padding: 25px;
+  background: rgba(255,255,255,.66);
+  border: 1px solid rgba(185,151,97,.3);
+  border-radius: 4px;
+  box-shadow: 0 15px 45px rgba(112,88,132,.1);
+  backdrop-filter: blur(15px);
+}
+
+.card-heading {
+  color: #846d93;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+input {
+  width: 100%;
+  padding: 16px 15px;
+  border: 1px solid #e5d9e8;
+  border-radius: 3px;
+  background: rgba(255,255,255,.8);
+  color: #51445d;
+  font-size: 14px;
+  outline: none;
+  transition: .25s;
+}
+
+input:focus {
+  border-color: #b99b73;
+  box-shadow: 0 0 0 3px rgba(185,151,115,.1);
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: .25s;
+}
+
+.guest-button {
+  color: white;
+  background: linear-gradient(110deg, #b89a6d, #d2b887, #aa8b60);
+  box-shadow: 0 6px 16px rgba(167,133,82,.2);
+}
+
+.guest-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(167,133,82,.3);
+}
+
+.login-button {
+  background: transparent;
+  border: 1px solid #d8c9df;
+  color: #89749b;
+}
+
+.login-button:hover {
+  background: #f7f1fa;
+}
+
+.small-note {
+  color: #aa9cac;
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 16px 0 0;
+}
+
+#message {
+  display: none;
+  margin-top: 18px;
+  padding: 17px;
+  background: #f7f1fa;
+  border: 1px solid #e8dced;
+  line-height: 1.9;
+  font-size: 13px;
+  text-align: center;
+}
+
+.visual {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: appear 1.3s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.halo {
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(190,158,108,.36);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 15px rgba(255,255,255,.14),
+    0 0 0 30px rgba(255,255,255,.1),
+    0 0 80px rgba(255,244,212,.7);
+}
+
+.halo::before,
+.halo::after {
+  content: "✧";
+  position: absolute;
+  color: #c4a46e;
+  font-size: 26px;
+}
+
+.halo::before {
+  top: 40px;
+  right: 25px;
+}
+
+.halo::after {
+  bottom: 50px;
+  left: 15px;
+}
+
+.palace {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 1px solid rgba(190,158,108,.45);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.83), rgba(247,238,246,.64));
+  box-shadow:
+    0 25px 70px rgba(104,83,129,.15),
+    inset 0 0 50px rgba(255,255,255,.8);
+  clip-path: polygon(50% 0%, 100% 18%, 100% 100%, 0 100%, 0 18%);
+}
+
+.palace::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(190,158,108,.28);
+  clip-path: polygon(50% 0%, 100% 18%, 100% 100%, 0 100%, 0 18%);
+  pointer-events: none;
+}
+
+.arch {
+  position: absolute;
+  top: 83px;
+  width: 250px;
+  height: 310px;
+  border: 2px solid rgba(193,164,116,.58);
+  border-bottom: none;
+  border-radius: 130px 130px 0 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(232,218,242,.15));
+  box-shadow: inset 0 0 35px rgba(255,255,255,.7);
+}
+
+.arch::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(193,164,116,.3);
+  border-bottom: none;
+  border-radius: 120px 120px 0 0;
+}
+
+.sun {
+  position: absolute;
+  top: 35px;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #fff 0%, #fff4d1 35%, rgba(255,232,176,.1) 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.dress-display {
+  position: relative;
+  z-index: 2;
+  margin-top: 65px;
+  text-align: center;
+}
+
+.dress {
+  font-size: 126px;
+  filter: drop-shadow(0 15px 12px rgba(126,95,139,.17));
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.dress-caption {
+  margin-top: 7px;
+  color: #9c856c;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.cloud {
+  position: absolute;
+  bottom: 35px;
+  color: white;
+  font-size: 70px;
+  opacity: .85;
+  filter: drop-shadow(0 8px 12px rgba(139,120,160,.13));
+}
+
+.cloud-left {
+  left: -5px;
+}
+
+.cloud-right {
+  right: -5px;
+}
+
+.star {
+  position: absolute;
+  color: #c3a46e;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.star-one { top: 75px; left: 45px; font-size: 24px; }
+.star-two { top: 180px; right: 22px; font-size: 18px; animation-delay: 1s; }
+.star-three { bottom: 95px; left: 35px; font-size: 20px; animation-delay: 1.7s; }
+.star-four { top: 30px; right: 75px; font-size: 15px; animation-delay: .5s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: .35; transform: scale(.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+footer {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  text-align: center;
+  color: #a495a8;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 800px) {
+  header {
+    height: 75px;
+  }
+
+  .header-note {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  main {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-top: 45px;
+  }
+
+  .intro {
+    padding-left: 0;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .divider {
+    margin: 25px auto;
+  }
+
+  .login-card {
+    margin: auto;
+    text-align: left;
+  }
+
+  .visual {
+    min-height: 480px;
+  }
+
+  .halo {
+    width: 300px;
+    height: 300px;
+  }
+
+  .palace {
+    min-height: 420px;
+  }
+
+  .arch {
+    width: 220px;
+    height: 280px;
+  }
+
+  .dress {
+    font-size: 105px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="container">
-    <section class="welcome-card">
 
-      <div class="symbol">☁️</div>
+<div class="ambient glow-one"></div>
+<div class="ambient glow-two"></div>
 
-      <h1>천국의 옷장</h1>
+<header>
+  <div class="logo">
+    HEAVEN'S CLOSET
+    <span>천 국 의 옷 장</span>
+  </div>
+  <div class="header-note">A LITTLE GIFT FROM YOUR HEART ✧</div>
+</header>
 
-      <p class="subtitle">
-        서로를 생각하며 옷을 만들고,<br>
-        마음을 담아 선물해 보세요.
-      </p>
+<main>
 
-      <div class="illustration">
-        👗 ✨ 👕
+  <section class="intro">
+
+    <div class="eyebrow">WELCOME TO HEAVEN</div>
+
+    <h1>
+      천국의
+      <span>옷장</span>
+    </h1>
+
+    <div class="english-title">A Heavenly Closet</div>
+
+    <p class="description">
+      당신의 마음을 담아 특별한 옷을 만들어 보세요.<br>
+      누군가를 생각하며 고른 작은 옷 한 벌이<br>
+      세상에서 가장 아름다운 선물이 됩니다.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="login-card">
+
+      <div class="card-heading">
+        ✧ 당신의 이름을 알려주세요
       </div>
 
-      <div class="form-area" id="startArea">
-        <label for="nickname">어떤 이름으로 불러드릴까요?</label>
+      <input
+        type="text"
+        id="nickname"
+        maxlength="12"
+        placeholder="사용할 닉네임을 입력해 주세요."
+      >
 
-        <input
-          type="text"
-          id="nickname"
-          placeholder="닉네임을 입력해 주세요."
-          maxlength="12"
-        >
+      <button class="guest-button" onclick="startGuest()">
+        천국의 옷장 입장하기 ✧
+      </button>
 
-        <button class="guest-button" onclick="startGuest()">
-          비회원으로 시작하기
-        </button>
+      <button class="login-button" onclick="showLoginNotice()">
+        회원가입 / 로그인
+      </button>
 
-        <button class="login-button" onclick="showLoginNotice()">
-          회원가입 / 로그인
-        </button>
-      </div>
+      <div id="message"></div>
 
-      <div id="welcomeMessage"></div>
-
-      <p class="notice">
-        비회원은 현재 사용 중인 브라우저에 닉네임이 저장됩니다.<br>
-        회원가입 기능은 다음 개발 단계에서 연결됩니다.
+      <p class="small-note">
+        비회원은 현재 브라우저에서 임시로 이용할 수 있습니다.<br>
+        정식 회원가입과 옷장 저장 기능은 추후 연결됩니다.
       </p>
 
-    </section>
-  </main>
+    </div>
 
-  <script>
-    function startGuest() {
-      const nicknameInput = document.getElementById("nickname");
-      const nickname = nicknameInput.value.trim();
+  </section>
 
-      if (!nickname) {
-        alert("닉네임을 입력해 주세요.");
-        nicknameInput.focus();
-        return;
-      }
+  <section class="visual">
 
-      localStorage.setItem("closetNickname", nickname);
+    <div class="halo"></div>
 
-      document.getElementById("startArea").style.display = "none";
+    <div class="palace">
 
-      const message = document.getElementById("welcomeMessage");
-      message.style.display = "block";
+      <div class="sun"></div>
+      <div class="arch"></div>
 
-      message.innerHTML =
-        "<strong>" + escapeHTML(nickname) +
-        "님, 환영합니다! 💜</strong><br>" +
-        "천국의 옷장에 오신 것을 환영해요.<br>" +
-        "다음 단계에서 옷 꾸미기를 시작할 수 있어요.";
-    }
+      <div class="star star-one">✧</div>
+      <div class="star star-two">✦</div>
+      <div class="star star-three">✧</div>
+      <div class="star star-four">✦</div>
 
-    function showLoginNotice() {
-      alert(
-        "회원가입과 로그인 기능은 다음 개발 단계에서 연결할 예정입니다."
-      );
-    }
+      <div class="dress-display">
+        <div class="dress">👗</div>
+        <div class="dress-caption">The Heavenly Wardrobe</div>
+      </div>
 
-    function escapeHTML(value) {
-      return value.replace(/[&<>"']/g, function(char) {
-        const entities = {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
-        };
-        return entities[char];
-      });
-    }
-  </script>
+      <div class="cloud cloud-left">☁</div>
+      <div class="cloud cloud-right">☁</div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  MADE WITH LOVE · SHARED WITH YOU
+</footer>
+
+<script>
+function startGuest() {
+  const input = document.getElementById("nickname");
+  const nickname = input.value.trim();
+
+  if (!nickname) {
+    alert("닉네임을 먼저 입력해 주세요.");
+    input.focus();
+    return;
+  }
+
+  localStorage.setItem("closetNickname", nickname);
+
+  const message = document.getElementById("message");
+
+  message.style.display = "block";
+  message.innerHTML =
+    "<strong>" + escapeHTML(nickname) +
+    "님, 천국에 오신 것을 환영합니다. ✧</strong><br>" +
+    "아름다운 옷을 만들 준비가 되었어요!";
+
+  input.disabled = true;
+  document.querySelector(".guest-button").textContent =
+    "환영합니다 ✧";
+}
+
+function showLoginNotice() {
+  alert(
+    "회원가입과 로그인 기능은 다음 개발 단계에서 연결할 예정입니다."
+  );
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, function(char) {
+    const entities = {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    };
+    return entities[char];
+  });
+}
+</script>
+
 </body>
 </html>
