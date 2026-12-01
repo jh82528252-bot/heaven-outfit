@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEAVEN ATELIER — 천국 착장 스튜디오</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1f2430;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 224, 178, 0.75), transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(214, 199, 255, 0.7), transparent 50%),
+        linear-gradient(180deg, #eef6ff 0%, #fdf8ff 55%, #fff9f0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .studio {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 60px rgba(96, 112, 168, 0.16);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6b5ce7;
+      background: rgba(107, 92, 231, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: #5b6275;
+      line-height: 1.5;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c8499;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      border: 1px solid rgba(120, 132, 153, 0.25);
+      background: rgba(255, 255, 255, 0.85);
+      color: #262c3a;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .chip:hover {
+      transform: translateY(-2px);
+      border-color: #8b7cf6;
+      box-shadow: 0 6px 16px rgba(139, 124, 246, 0.18);
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #6b5ce7, #9b8cff);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(107, 92, 231, 0.32);
+    }
+    .preview-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(244,240,255,0.85));
+      border: 1px solid rgba(155, 140, 255, 0.25);
+      text-align: center;
+    }
+    .aura {
+      font-size: 12px;
+      color: #7a67e4;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .look-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .look-desc {
+      font-size: 13px;
+      color: #5c6375;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="studio">
+    <div class="tag">Heaven Atelier</div>
+    <h1>천국 착장 스튜디오</h1>
+    <p class="subtitle">천국에 도착한 첫 순간, 나만의 무드와 실루엣을 완성하세요.</p>
+
+    <div class="section">
+      <div class="section-title">01. 실루엣 / 착장</div>
+      <div class="options" id="outfit-options">
+        <button class="chip" data-group="outfit" data-value="실크 그리스 로브" data-note="바람에 흩날리는 유려한 드레이프">실크 그리스 로브</button>
+        <button class="chip" data-group="outfit" data-value="오프화이트 테일러드 수트" data-note="절제된 미니멀과 단정한 기품">오프화이트 테일러드 수트</button>
+        <button class="chip" data-group="outfit" data-value="구름 캐시미어 라운지웨어" data-note="가장 편안하고 나른한 천국 무드">구름 캐시미어 라운지웨어</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">02. 머리 위 오브제</div>
+      <div class="options" id="head-options">
+        <button class="chip" data-group="head" data-value="브러시드 골드 헤일로" data-note="은은하게 빛나는 클래식 링">브러시드 골드 헤일로</button>
+        <button class="chip" data-group="head" data-value="홀로그램 링" data-note="각도에 따라 빛이 번지는 미래지향 포인트">홀로그램 링</button>
+        <button class="chip" data-group="head" data-value="은빛 올리브 크라운" data-note="차분하고 고요한 잔상">은빛 올리브 크라운</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">03. 날개 / 아우라</div>
+      <div class="options" id="wing-options">
+        <button class="chip" data-group="wing" data-value="페더리스 라이트 윙" data-note="빛 입자처럼 가볍게 퍼지는 날개">페더리스 라이트 윙</button>
+        <button class="chip" data-group="wing" data-value="글래스 프리즘 윙" data-note="햇살을 받아 투명하게 반짝이는 결">글래스 프리즘 윙</button>
+        <button class="chip" data-group="wing" data-value="노 윙 · 아우라 온리" data-note="장식 없이 분위기만으로 압도">노 윙 · 아우라 온리</button>
+      </div>
+    </div>
+
+    <div class="preview-box">
+      <div class="aura" id="aura-label">CURRENT SELECTION</div>
+      <div class="look-title" id="look-title">아직 착장을 고르지 않았어요</div>
+      <div class="look-desc" id="look-desc">위 항목을 하나씩 선택해 나만의 천국 룩을 조합해 보세요.</div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      outfit: null,
+      head: null,
+      wing: null
+    };
+
+    const notes = {};
+    document.querySelectorAll(".chip").forEach((btn) => {
+      notes[btn.dataset.value] = btn.dataset.note;
+
+      btn.addEventListener("click", () => {
+        const group = btn.dataset.group;
+        const value = btn.dataset.value;
+
+        document.querySelectorAll(`.chip[data-group="${group}"]`).forEach((el) => {
+          el.classList.remove("active");
+        });
+
+        btn.classList.add("active");
+        state[group] = value;
+        renderPreview();
+      });
+    });
+
+    function renderPreview() {
+      const titleEl = document.getElementById("look-title");
+      const descEl = document.getElementById("look-desc");
+      const auraEl = document.getElementById("aura-label");
+
+      const parts = [state.outfit, state.head, state.wing].filter(Boolean);
+      if (parts.length === 0) return;
+
+      titleEl.innerText = parts.join(" · ");
+      const subNotes = parts.map((p) => notes[p]).filter(Boolean);
+      descEl.innerText = subNotes.join(" — ");
+      auraEl.innerText = parts.length === 3 ? "HEAVEN LOOK COMPLETE" : "COMPOSING LOOK";
+    }
+  </script>
+</body>
+</html>
